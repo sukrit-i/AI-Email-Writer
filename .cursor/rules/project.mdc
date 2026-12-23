@@ -1,0 +1,13 @@
+---
+description: AI-Email-Writer project conventions
+alwaysApply: true
+---
+
+# AI-Email-Writer
+
+- Stack: Java 21, Spring Boot 4.2.1, Spring AI 2.1.1, Maven Wrapper, React/Vite UI at the repo root.
+- Backend runs on port **8082** (8080 is taken by Apache httpd; 8081 is used by another project).
+- Use Spring Boot 4 modular starters (`spring-boot-starter-webmvc`, `spring-boot-starter-validation`). Never use legacy `spring-boot-starter-web` or `spring-boot-starter-webflux`.
+- Use Spring AI 2.x flattened property names: `spring.ai.google.genai.api-key`, `spring.ai.google.genai.chat.model`, and related `spring.ai.google.genai.chat.*` keys. Do not use deprecated `options.*` keys.
+- Use constructor injection, Java records for DTOs (no Lombok), and RFC 9457 `ProblemDetail` for errors.
+- No database, Docker, Redis, queues, or RAG. Keep changes minimal and easy to explain in an interview.
