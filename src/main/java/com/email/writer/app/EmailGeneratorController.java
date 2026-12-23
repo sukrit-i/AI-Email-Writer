@@ -18,8 +18,7 @@ public class EmailGeneratorController {
     }
 
     @PostMapping("/generate")
-    public ResponseEntity<String> generateEmail(@Valid @RequestBody EmailRequest emailRequest) {
-        String response = emailGeneratorService.generateEmailReply(emailRequest);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<EmailDraftResponse> generateEmail(@Valid @RequestBody EmailRequest emailRequest) {
+        return ResponseEntity.ok(emailGeneratorService.generateEmailReply(emailRequest));
     }
 }

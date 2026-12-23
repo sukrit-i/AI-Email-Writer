@@ -4,7 +4,13 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record EmailRequest(
-        @NotBlank @Size(max = 10000) String emailContent,
-        @Size(max = 50) String tone
+        @NotBlank @Size(max = 8000) String emailContent,
+        EmailTone tone,
+        @Size(max = 500) String additionalInstructions
 ) {
+    public EmailRequest {
+        if (tone == null) {
+            tone = EmailTone.PROFESSIONAL;
+        }
+    }
 }
